@@ -1,27 +1,35 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { Building2 } from 'lucide-react'
-import { APP_NAME, SUPPORT_EMAIL } from '@/lib/site'
+import appIcon from '@/assets/brand/app-icon.png'
+import { NavLink } from '@/components/nav-link'
+import { APP_NAME, APP_STORE_URL, APP_TAGLINE, SUPPORT_EMAIL } from '@/lib/site'
+
+function Brand() {
+  return (
+    <Link href="/" className="flex items-center gap-2.5 font-display text-[1.05rem] font-bold tracking-tight">
+      <Image src={appIcon} alt="" width={36} height={36} className="rounded-[0.7rem] shadow-soft" priority />
+      <span>{APP_NAME}</span>
+    </Link>
+  )
+}
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex min-h-16 max-w-5xl flex-col items-start justify-center gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/" className="flex items-center gap-2 font-bold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Building2 size={18} />
-          </span>
-          <span>{APP_NAME}</span>
-        </Link>
-        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
-          <Link href="/support/" className="hover:text-foreground">
-            Support
-          </Link>
-          <Link href="/privacy/" className="hover:text-foreground">
-            Privacy
-          </Link>
-          <Link href="/terms/" className="hover:text-foreground">
-            Terms
-          </Link>
+    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/80 backdrop-blur-lg">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
+        <Brand />
+        <nav aria-label="Main navigation" className="flex items-center gap-1">
+          <NavLink href="/support/">Support</NavLink>
+          <NavLink href="/privacy/">Privacy</NavLink>
+          <NavLink href="/terms/">Terms</NavLink>
+          {APP_STORE_URL && (
+            <a
+              href={APP_STORE_URL}
+              className="ml-2 hidden rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-strong sm:inline-flex"
+            >
+              Get the app
+            </a>
+          )}
         </nav>
       </div>
     </header>
@@ -30,25 +38,47 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>
+    <footer className="border-t border-border bg-surface/60">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <Brand />
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">{APP_TAGLINE}</p>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold">Help</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>
+              <Link href="/support/" className="hover:text-foreground">
+                Support &amp; FAQ
+              </Link>
+            </li>
+            <li>
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-foreground">
+                {SUPPORT_EMAIL}
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold">Legal</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>
+              <Link href="/privacy/" className="hover:text-foreground">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms/" className="hover:text-foreground">
+                Terms of Use
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground">
           © {new Date().getFullYear()} {APP_NAME}. All rights reserved.
         </p>
-        <div className="flex flex-wrap gap-4">
-          <Link href="/privacy/" className="hover:text-foreground">
-            Privacy Policy
-          </Link>
-          <Link href="/terms/" className="hover:text-foreground">
-            Terms of Use
-          </Link>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="hover:text-foreground"
-          >
-            {SUPPORT_EMAIL}
-          </a>
-        </div>
       </div>
     </footer>
   )

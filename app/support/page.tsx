@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/chrome'
+import { ChevronDown, LifeBuoy, Mail } from 'lucide-react'
 import { JsonLd } from '@/components/json-ld'
+import { buttonStyles } from '@/components/ui'
 import { APP_NAME, OG_IMAGE, SUPPORT_EMAIL, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -71,45 +73,67 @@ export default function SupportPage() {
     <>
       <JsonLd data={faqStructuredData} />
       <Header />
-      <main className="mx-auto max-w-3xl px-5 py-16">
-        <h1 className="text-4xl font-extrabold tracking-tight">Support</h1>
-        <p className="mt-4 text-muted-foreground">
-          Have a question or running into trouble? Email us at{' '}
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="font-medium text-primary underline underline-offset-2"
-          >
-            {SUPPORT_EMAIL}
-          </a>{' '}
-          and we&apos;ll get back to you. We typically reply within a couple of
-          business days.
-        </p>
-
-        <h2 className="mt-12 text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-6 space-y-4">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group rounded-xl border border-border bg-card p-5"
-            >
-              <summary className="cursor-pointer list-none font-semibold marker:hidden">
-                {f.q}
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {f.a}
+      <main>
+        <div className="border-b border-border bg-surface/60">
+          <div className="mx-auto grid max-w-6xl items-end gap-10 px-5 pb-14 pt-14 lg:grid-cols-[1fr_auto]">
+            <div>
+              <p className="text-sm font-semibold tracking-wide text-primary uppercase">Help center</p>
+              <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Support</h1>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                Have a question or running into trouble? Email us at{' '}
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="font-semibold text-primary underline underline-offset-4 hover:text-primary-strong"
+                >
+                  {SUPPORT_EMAIL}
+                </a>{' '}
+                and we&apos;ll get back to you. We typically reply within a couple of
+                business days.
               </p>
-            </details>
-          ))}
+            </div>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="flex items-center gap-4 rounded-3xl border border-border bg-background p-5 shadow-soft transition hover:border-primary"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary-strong">
+                <Mail size={22} aria-hidden />
+              </span>
+              <span>
+                <span className="block text-sm text-muted-foreground">Email support</span>
+                <span className="block font-semibold">{SUPPORT_EMAIL}</span>
+              </span>
+            </a>
+          </div>
         </div>
 
-        <div className="mt-12 rounded-xl border border-border bg-muted/40 p-6 text-center">
-          <p className="text-muted-foreground">Still stuck?</p>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="mt-3 inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90"
-          >
-            Contact Support
-          </a>
+        <div className="mx-auto max-w-3xl px-5 py-16">
+          <h2 className="text-2xl font-bold sm:text-3xl">Frequently asked questions</h2>
+          <div className="mt-8 space-y-3">
+            {faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-border bg-surface shadow-soft transition open:border-primary/40"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-semibold">
+                  {f.q}
+                  <ChevronDown size={20} className="faq-chevron shrink-0 text-muted-foreground transition" aria-hidden />
+                </summary>
+                <p className="px-5 pb-5 leading-relaxed text-muted-foreground">
+                  {f.a}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-14 flex flex-col items-center gap-4 rounded-3xl bg-primary-soft p-8 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-background text-primary-strong shadow-soft">
+              <LifeBuoy size={22} aria-hidden />
+            </span>
+            <p className="text-lg font-semibold">Still stuck?</p>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={buttonStyles.primary}>
+              Contact Support
+            </a>
+          </div>
         </div>
       </main>
       <Footer />

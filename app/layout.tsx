@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { APP_NAME, APP_TAGLINE, OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from '@/lib/site'
 
+// Same pairing as the app: Plus Jakarta Sans for headings, Inter for text.
 const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700', '800'],
+  variable: '--font-jakarta',
+})
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-inter',
 })
 
 export const metadata: Metadata = {
@@ -52,7 +58,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
       <head>
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
       </head>

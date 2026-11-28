@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Header, Footer } from '@/components/chrome'
+import { LegalPage, slugify, type TocItem } from '@/components/legal'
 import { APP_NAME, OG_IMAGE, SUPPORT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -66,31 +66,34 @@ const sections = [
   }
 ]
 
+const toc: TocItem[] = [
+  ...sections.map((s) => ({ id: slugify(s.title), title: s.title })),
+  { id: 'service-providers', title: 'Service providers' },
+  { id: 'contact', title: 'Contact' },
+]
+
 export default function PrivacyPage() {
   return (
-    <>
-      <Header />
-      <main className="px-5 py-16">
-        <article className="prose-legal">
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground">Privacy Policy</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Last updated: {LAST_UPDATED}</p>
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
-              {section.paragraphs.map((paragraph) => <p className="mt-3" key={paragraph}>{paragraph}</p>)}
-            </section>
-          ))}
-          <h2>Service providers</h2>
-          <p>
-            Read <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">RevenueCat’s Privacy Policy</a>,{' '}
-            <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a> and{' '}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a> for their service and store processing.
-          </p>
-          <h2>Contact</h2>
-          <p>Questions about this policy? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <LegalPage
+      title="Privacy Policy"
+      lastUpdated={LAST_UPDATED}
+      intro="Local directory data, backups you control, and purchase-service processing explained."
+      toc={toc}
+    >
+      {sections.map((section) => (
+        <section key={section.title}>
+          <h2 id={slugify(section.title)}>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => <p className="mt-3" key={paragraph}>{paragraph}</p>)}
+        </section>
+      ))}
+      <h2 id="service-providers">Service providers</h2>
+      <p>
+        Read <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">RevenueCat’s Privacy Policy</a>,{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a> and{' '}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a> for their service and store processing.
+      </p>
+      <h2 id="contact">Contact</h2>
+      <p>Questions about this policy? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+    </LegalPage>
   )
 }
