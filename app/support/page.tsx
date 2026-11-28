@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/chrome'
-import { APP_NAME, SUPPORT_EMAIL, SITE_URL } from '@/lib/site'
+import { JsonLd } from '@/components/json-ld'
+import { APP_NAME, OG_IMAGE, SUPPORT_EMAIL, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Support',
-  description: `Help with ${APP_NAME}: local backups, birthday reminders, Premium restore and purchase-data deletion.`,
+  description: `Help with ${APP_NAME}: local backups, birthday reminders, Premium restore and purchase-data deletion, plus answers to common questions.`,
   alternates: { canonical: `${SITE_URL}/support/` },
   openGraph: {
     title: `Support | ${APP_NAME}`,
     description: 'Answers about the private directory, local backups, birthday reminders and one-time Premium.',
     url: `${SITE_URL}/support/`,
     type: 'website',
+    images: [OG_IMAGE],
   },
 }
 
@@ -53,9 +55,21 @@ const faqs = [
   }
 ]
 
+// Generated from the same `faqs` array the page renders, so markup and visible text cannot drift.
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
+
 export default function SupportPage() {
   return (
     <>
+      <JsonLd data={faqStructuredData} />
       <Header />
       <main className="mx-auto max-w-3xl px-5 py-16">
         <h1 className="text-4xl font-extrabold tracking-tight">Support</h1>

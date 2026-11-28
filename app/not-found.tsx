@@ -1,5 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/components/chrome'
+
+// A 404 must not inherit the home page's canonical, or search engines treat it
+// as a duplicate of the home page. `robots` overrides the layout's `index, follow`,
+// which would otherwise sit next to the `noindex` Next.js adds to this page.
+export const metadata: Metadata = {
+  title: 'Page not found',
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+}
 
 export default function NotFound() {
   return (

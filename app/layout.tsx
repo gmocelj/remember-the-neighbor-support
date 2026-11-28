@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
-import { APP_NAME, APP_TAGLINE, SITE_URL } from '@/lib/site'
+import { APP_NAME, APP_TAGLINE, OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from '@/lib/site'
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -14,17 +14,7 @@ export const metadata: Metadata = {
     default: `${APP_NAME} — ${APP_TAGLINE}`,
     template: `%s | ${APP_NAME}`,
   },
-  description:
-    'A private neighbor directory for names, faces, apartments and birthday reminders. Local storage, no account, and backups you control.',
-  keywords: [
-    'remember neighbors',
-    'neighbor names app',
-    'apartment building app',
-    'who lives where',
-    'private resident directory',
-    'private contacts app',
-    'iOS Android neighbor app',
-  ],
+  description: SITE_DESCRIPTION,
   applicationName: APP_NAME,
   authors: [{ name: APP_NAME }],
   creator: APP_NAME,
@@ -40,6 +30,11 @@ export const metadata: Metadata = {
     title: `${APP_NAME} — ${APP_TAGLINE}`,
     description:
       'Remember names, faces and apartments in a private directory. No account; export backups when you choose.',
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,

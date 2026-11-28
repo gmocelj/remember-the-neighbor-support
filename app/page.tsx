@@ -8,7 +8,8 @@ import {
   Camera,
 } from 'lucide-react'
 import { Header, Footer } from '@/components/chrome'
-import { APP_NAME, APP_TAGLINE, APP_STORE_URL, PLAY_STORE_URL, SUPPORT_EMAIL } from '@/lib/site'
+import { JsonLd } from '@/components/json-ld'
+import { APP_NAME, APP_TAGLINE, APP_STORE_URL, PLAY_STORE_URL, SITE_DESCRIPTION, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 
 const features = [
   {
@@ -43,9 +44,28 @@ const features = [
   },
 ]
 
+// Only facts shown on this page; no price/currency or ratings (not on the site).
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: APP_NAME, url: `${SITE_URL}/`, inLanguage: 'en' },
+    {
+      '@type': 'MobileApplication',
+      name: APP_NAME,
+      description: SITE_DESCRIPTION,
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/og.png`,
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'LifestyleApplication',
+      ...(APP_STORE_URL ? { installUrl: APP_STORE_URL } : {}),
+    },
+  ],
+}
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={structuredData} />
       <Header />
       <main>
         {/* Hero */}

@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/chrome'
-import { APP_NAME, SUPPORT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/site'
+import { APP_NAME, OG_IMAGE, SUPPORT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: `How ${APP_NAME} handles local resident data, user exports, system backups and RevenueCat purchase checks.`,
+  description: `How ${APP_NAME} handles local resident data, user exports, system backups and RevenueCat purchase checks. No account, no ads, no analytics SDK.`,
   alternates: { canonical: `${SITE_URL}/privacy/` },
   openGraph: {
     title: `Privacy Policy | ${APP_NAME}`,
     description: 'Local directory data, backups you control, and purchase-service processing explained.',
     url: `${SITE_URL}/privacy/`,
     type: 'website',
+    images: [OG_IMAGE],
   },
 }
 
@@ -47,7 +48,7 @@ const sections = [
     "title": "Your choices and deletion",
     "paragraphs": [
       "You can delete directory entries in the app and manage permissions in device settings. Uninstalling removes the app’s local files, but does not delete previously exported files, system backups or store purchase records. Manage exports and backups with the destination provider or device settings.",
-      "For a RevenueCat data-deletion request, contact support@trevvy.app. We may need the app’s support identifier, when available in Settings, or a relevant store transaction identifier to locate an anonymous purchase-service record. Do not send your directory, a backup archive, payment-card details or account passwords.",
+      `For a RevenueCat data-deletion request, contact ${SUPPORT_EMAIL}. We may need the app’s support identifier, when available in Settings, or a relevant store transaction identifier to locate an anonymous purchase-service record. Do not send your directory, a backup archive, payment-card details or account passwords.`,
       "We will explain what was located and processed, and any separate steps needed with Apple, Google or a backup provider. Deleting a RevenueCat record is not a refund or deletion of store records. Further use of the app’s purchase service may create a new service record."
     ]
   },

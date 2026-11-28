@@ -9,6 +9,8 @@ export const SITE_URL =
 
 export const APP_NAME = 'Remember the Neighbor'
 export const APP_TAGLINE = 'Remember who lives where.'
+export const SITE_DESCRIPTION =
+  'A private neighbor directory for names, faces, apartments and birthday reminders. Local storage, no account, and backups you control.'
 export const SUPPORT_EMAIL = 'support@trevvy.app'
 
 // Public Apple bundle lookup verified 2 November 2026.
@@ -16,5 +18,15 @@ export const SUPPORT_EMAIL = 'support@trevvy.app'
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6770633784'
 export const PLAY_STORE_URL = ''
 
-export const LAST_UPDATED = 'November 2, 2026'
-export const CONTENT_UPDATED = '2026-11-02'
+// Social share preview (public/og.png, 1200×630, built from the app icon).
+// Absolute URL on purpose: a relative og:image silently shows no preview, and
+// metadataBase already contains the basePath, so Next would double it.
+export const OG_IMAGE = {
+  url: `${SITE_URL}/og.png`,
+  width: 1200,
+  height: 630,
+  alt: `${APP_NAME} — ${APP_TAGLINE}`,
+}
+
+export const LAST_UPDATED = 'November 28, 2026'
+export const CONTENT_UPDATED = '2026-11-28'

@@ -5,10 +5,10 @@ export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
   return {
+    // Do not disallow /_next/: it holds the CSS and JS crawlers need to render the pages.
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/_next/'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

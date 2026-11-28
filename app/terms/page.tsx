@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/chrome'
-import { APP_NAME, SUPPORT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/site'
+import { APP_NAME, OG_IMAGE, SUPPORT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: `Terms for ${APP_NAME}, including your directory, backups and one-time Premium purchase.`,
+  description: `Terms for ${APP_NAME}, including your local directory, backups and the one-time Premium Unlock. No subscription or automatic renewal.`,
   alternates: { canonical: `${SITE_URL}/terms/` },
   openGraph: {
     title: `Terms of Use | ${APP_NAME}`,
     description: 'Terms for the private resident directory and one-time Premium Unlock.',
     url: `${SITE_URL}/terms/`,
     type: 'website',
+    images: [OG_IMAGE],
   },
 }
 
