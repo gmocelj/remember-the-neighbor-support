@@ -28,3 +28,6 @@ next-env.d.ts
 
 # TypeScript incremental cache
 *.tsbuildinfo
+
+# quality harness (agent-feedback-sensors-setup)
+/.harness/state/

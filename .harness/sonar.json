@@ -1,0 +1,43 @@
+{
+  "fail_on_severities": [
+    "BLOCKER",
+    "CRITICAL",
+    "MAJOR"
+  ],
+  "fail_on_quality_gate": false,
+  "max_issues_shown": 25,
+  "metrics_profile": {
+    "name": "Harness way",
+    "parent": "Sonar agentic AI",
+    "limits": {
+      "cognitive_complexity": 15,
+      "cyclomatic_complexity": 10,
+      "function_lines": 80,
+      "file_lines": 600,
+      "parameters": 7,
+      "nesting": 4,
+      "expression_operators": 4,
+      "nested_functions": 4,
+      "nested_ternaries": true
+    },
+    "rules": {}
+  },
+  "targets": [
+    {
+      "id": "web",
+      "key": "remember-the-neighbor-support-web",
+      "name": "remember-the-neighbor-support web",
+      "kind": "cli",
+      "base": ".",
+      "scanner": "docker",
+      "properties": {
+        "sonar.sources": ".",
+        "sonar.exclusions": "node_modules/**,.next/**,out/**,.harness/**,package-lock.json,next-env.d.ts,**/*.tsbuildinfo,app/icon.png",
+        "sonar.typescript.tsconfigPath": "tsconfig.json"
+      }
+    }
+  ],
+  "changed_lines_coverage": {
+    "enabled": false
+  }
+}

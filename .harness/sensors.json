@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "guidance": "Fix the cause. Never weaken a sensor (disable comments, config or baseline edits, deleting links or pages) unless the user asked; if a finding is wrong, say so in your answer. Legal and store-listing text (privacy, terms, support, landing) states facts about the app: change a claim only when the user gave you the new fact.",
+  "guard_mode": "ask",
+  "stop_max_blocks": 3,
+  "rule_guidance": {
+    "@next/next/no-html-link-for-pages": "Use <Link> from next/link for internal routes so basePath (/remember-the-neighbor-support) is applied; a raw <a href=\"/…\"> 404s on GitHub Pages.",
+    "@next/next/no-img-element": "This is a static export with images.unoptimized: next/image still adds basePath and dimensions. Use next/image, or keep <img> with an explicit `-- reason` if the image must stay plain.",
+    "react/no-unescaped-entities": "Escape the character in JSX (&apos; &quot;) or use a typographic character (’ “ ”) as the rest of the copy does. Do not disable the rule.",
+    "jsx-a11y/alt-text": "Give the image a meaningful alt describing what it shows; use alt=\"\" only for purely decorative images.",
+    "jsx-a11y/anchor-is-valid": "An <a> needs a real href. For an action use a <button>; for navigation use <Link>.",
+    "error TS": "Fix the type at its source. No `any`, `as unknown as`, `@ts-ignore` or non-null `!` to silence the compiler."
+  },
+  "protected": [
+    "eslint.config.*",
+    "tsconfig*.json",
+    "next.config.mjs",
+    "postcss.config.mjs",
+    ".claude/settings.json",
+    ".claude/check-tests.json",
+    ".harness/**"
+  ],
+  "sensors": [
+    {
+      "id": "suppressions",
+      "title": "New suppressions",
+      "kind": "maintainability",
+      "tier": "turn",
+      "builtin": "suppressions"
+    },
+    {
+      "id": "protected-config",
+      "title": "Quality config changes",
+      "kind": "maintainability",
+      "tier": "turn",
+      "builtin": "protected",
+      "severity": "warn"
+    },
+    {
+      "id": "web-lint",
+      "title": "ESLint (next core-web-vitals + typescript)",
+      "kind": "maintainability",
+      "tier": "turn",
+      "paths": [
+        "**/*.{ts,tsx,js,jsx,mjs,cjs}"
+      ],
+      "on_edit": "npx eslint --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {file}",
+      "changed_command": "npx eslint --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {changed}",
+      "command": "npx eslint --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs .",
+      "line_filter": "changed",
+      "rule_pattern": ": (?:error|warning) (\\S+) —",
+      "count_regex": ": (?:error|warning) \\S+ —",
+      "show_regex": ": (?:error|warning) |→ \\[",
+      "max_lines": 30,
+      "timeout": 120,
+      "guidance": "Fix each finding on the lines you changed. A disable comment needs `-- <reason>` on the narrowest line and is reviewed by a human; never edit eslint.config.mjs to get green."
+    },
+    {
+      "id": "web-types",
+      "title": "TypeScript (tsc --noEmit)",
+      "kind": "maintainability",
+      "tier": "turn",
+      "paths": [
+        "**/*.{ts,tsx}",
+        "tsconfig.json",
+        "package.json",
+        "package-lock.json"
+      ],
+      "command": "npm run typecheck --silent",
+      "show_regex": "error TS\\d+",
+      "count_regex": "error TS\\d+",
+      "rule_pattern": "(error TS)\\d+",
+      "timeout": 120,
+      "guidance": "Type errors anywhere in the project count: a change in lib/site.ts breaks every page that imports it."
+    },
+    {
+      "id": "site-source",
+      "title": "Site constants and internal links (source)",
+      "kind": "architecture",
+      "tier": "turn",
+      "paths": [
+        "app/**/*.{ts,tsx}",
+        "components/**/*.{ts,tsx}"
+      ],
+      "on_edit": "{python} {harness}/tools/site_check.py source {file}",
+      "changed_command": "{python} {harness}/tools/site_check.py source {changed}",
+      "command": "{python} {harness}/tools/site_check.py source",
+      "line_filter": "changed",
+      "error_exit_codes": [
+        3
+      ],
+      "rule_pattern": " (?:error|warning) (site/[\\w-]+) —",
+      "count_regex": " error site/",
+      "show_regex": " (?:error|warning) site/|→ \\[|COULD NOT",
+      "max_lines": 20,
+      "guidance": "lib/site.ts is the single source of truth for the support email, store URLs and the site URL; pages import them."
+    },
+    {
+      "id": "policy-date",
+      "title": "Policy 'last updated' date",
+      "kind": "behaviour",
+      "tier": "turn",
+      "severity": "warn",
+      "paths": [
+        "app/privacy/page.tsx",
+        "app/terms/page.tsx",
+        "lib/site.ts"
+      ],
+      "changed_command": "{python} {harness}/tools/site_check.py dates {changed}",
+      "command": "{python} {harness}/tools/site_check.py dates",
+      "error_exit_codes": [
+        3
+      ],
+      "show_regex": " (?:error|warning) site/|→ \\[|COULD NOT",
+      "guidance": "Visitors and app-store reviewers rely on the 'Last updated' date of the privacy policy and terms."
+    },
+    {
+      "id": "web-build",
+      "title": "Next.js static export (next build)",
+      "kind": "behaviour",
+      "tier": "turn",
+      "paths": [
+        "app/**",
+        "components/**",
+        "lib/**",
+        "public/**",
+        "next.config.mjs",
+        "postcss.config.mjs",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json"
+      ],
+      "command": "npm run build --silent",
+      "show_regex": "error|Error:|failed|✗|⨯|Type error|at .*\\.tsx?:\\d+",
+      "max_lines": 30,
+      "timeout": 120,
+      "guidance": "The site must export statically (output: 'export'): no server-only features (route handlers with dynamic data, cookies/headers, middleware, image optimisation). Fix the page the error names."
+    },
+    {
+      "id": "site-output",
+      "title": "Built site: links, SEO metadata, structured data, robots, sitemap",
+      "kind": "behaviour",
+      "tier": "turn",
+      "requires": [
+        "web-build"
+      ],
+      "paths": [
+        "app/**",
+        "components/**",
+        "lib/**",
+        "public/**",
+        "next.config.mjs",
+        "package.json"
+      ],
+      "command": "{python} {harness}/tools/site_check.py output out",
+      "error_exit_codes": [
+        3
+      ],
+      "rule_pattern": " (?:error|warning) (site/[\\w-]+) —",
+      "count_regex": " error site/",
+      "show_regex": " (?:error|warning) site/|→ \\[|COULD NOT",
+      "max_lines": 30,
+      "guidance": "Findings point at the built file in out/; the source is app/<route>/page.tsx (app/not-found.tsx for the 404, components/chrome.tsx for header/footer links, app/sitemap.ts and app/robots.ts for those files). Each public page: own title, 110–160 char description, self canonical, absolute og:image (OG_IMAGE), valid JSON-LD."
+    },
+    {
+      "id": "deps-audit",
+      "title": "Vulnerable npm dependencies (npm audit)",
+      "kind": "security",
+      "tier": "commit",
+      "paths": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "command": "{python} {harness}/tools/deps_audit.py --npm .",
+      "error_exit_codes": [
+        3
+      ],
+      "show_regex": "CRITICAL|HIGH|deps-audit|→|could not",
+      "max_lines": 15,
+      "timeout": 120,
+      "guidance": "Upgrade to the fixed version (keep next and eslint-config-next on the same version). Never add advisories to the baseline yourself; if no fix exists, tell the user."
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets (gitleaks)",
+      "kind": "security",
+      "tier": "commit",
+      "changed_command": "gitleaks git --staged --no-banner --redact --log-level warn",
+      "command": "gitleaks git --no-banner --redact --log-level warn",
+      "show_regex": "Finding|Secret|RuleID|File|Line|leaks found",
+      "max_lines": 20,
+      "timeout": 120,
+      "guidance": "Remove the secret from the change (and rotate it if it was ever pushed). Never commit .env files; this static site needs no secrets at build time."
+    },
+    {
+      "id": "sonar",
+      "title": "SonarQube (local, shared server)",
+      "kind": "maintainability",
+      "tier": "slow",
+      "command": "{python} .harness/sonar.py scan --changed",
+      "timeout": 1800,
+      "error_exit_codes": [
+        3
+      ],
+      "warn_exit_codes": [
+        2
+      ],
+      "metric_regex": "total_open=(\\d+)",
+      "show_regex": "^\\s+\\S+:\\S+ \\[|SonarQube|pre-existing|→|COULD NOT|duplicat|metrics of|cognitive \\d|note:|coverage|not executed",
+      "max_lines": 40
+    }
+  ]
+}
