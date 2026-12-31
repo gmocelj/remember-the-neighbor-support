@@ -389,6 +389,11 @@ def expand(template: str, s: Dict[str, Any], file: Optional[str] = None,
 
 def exec_command(cmd: str, cwd: Path, timeout: int) -> Tuple[Optional[int], str, float]:
     env = dict(os.environ)
+    # In a git hook these point every git call at this repository. Flutter asks git for
+    # its own SDK revision, would get ours, and rebuild the SDK tool for all sessions.
+    # GIT_INDEX_FILE stays: a sensor that reads the staged changes needs it.
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_PREFIX"):
+        env.pop(name, None)
     env.update({"NO_COLOR": "1", "FORCE_COLOR": "0", "TERM": "dumb",
                 "HARNESS": "1"})
     if EXTRA_PATH:
